@@ -1,8 +1,4 @@
-/* =====================================================================
-   lou.css — gaya bersama untuk hio.html, index.html, cerita/cerita.html
-   Siang  : palet hangat dari lou.css lama (krem + gradasi pastel)
-   Malam  : tampilan hio (hitam pekat, putih, abu)
-   ===================================================================== */
+
 
 @property --hue { syntax: '<number>'; inherits: true; initial-value: 0; }
 
@@ -736,3 +732,36 @@ html.music-text:not(.music-fading) .beat-title {
 /* Video joget: tampil saat musik menyala (kecil, tanpa efek tambahan) */
 html.music-text .dancer { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 html.music-text.music-fading .dancer { opacity: 0; transform: translateY(24px) scale(0.9); transition: opacity 1s ease, transform 1s ease; }
+
+/* ---------- CERITA: daftar tulisan yang bisa digeser ---------- */
+.story-slider { margin-bottom: 1.5rem; }
+.slider-track {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding: 0.25rem 0 0.75rem; overscroll-behavior-x: contain;
+}
+.story-cover {
+    flex: 0 0 74%; max-width: 17rem; scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.35rem; text-align: left;
+    padding: 0.75rem; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit; cursor: pointer;
+    box-shadow: var(--shadow); transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease);
+}
+.story-cover:hover { transform: translateY(-3px); }
+.story-cover:active { transform: scale(0.98); }
+.story-cover.is-selected { border-color: var(--emph); }
+.cover-art {
+    display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 0.35rem;
+    background: linear-gradient(135deg, var(--c1, #ddd), var(--c2, #bbb));
+}
+.cover-art b { font-family: var(--font-display); font-size: 3rem; color: rgba(255, 255, 255, 0.9); }
+.cover-tag { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+.cover-title { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; color: var(--emph); }
+.cover-snip { font-size: 0.85rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.slider-ctrl { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.slider-dots { display: flex; gap: 0.5rem; }
+.slider-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: background-color 0.3s var(--ease), transform 0.3s var(--ease); }
+.slider-dots i.on { background: var(--emph); transform: scale(1.3); }
+.reader-hint { text-align: center; margin: 1.25rem 0 2rem; font-size: 0.85rem; color: var(--muted); }
+.reader-hint[hidden] { display: none; }
+.story-panel[hidden] { display: none; }
+.story-panel { scroll-margin-top: 6rem; }
+.story-panel.is-active { animation: panelIn 0.5s var(--ease-out) both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

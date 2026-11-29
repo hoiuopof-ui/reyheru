@@ -81,8 +81,38 @@
             <p>Ruang baca untuk cerpen, puisi, dan artikel</p>
         </header>
 
-        <!-- ===== KONTEN: 1 KARTU CERPEN ===== -->
-        <article class="story-card fade-in-up delay-200">
+        <!-- ===== DAFTAR TULISAN: geser ke samping, ketuk untuk membaca ===== -->
+        <section class="story-slider fade-in-up delay-200" aria-label="Daftar tulisan">
+            <div class="slider-track" id="sliderTrack">
+                <button type="button" class="story-cover" data-target="cerita" style="--c1:#ffb78c;--c2:#8cb9ff">
+                    <span class="cover-art"><b>C</b></span>
+                    <span class="cover-tag">Cerita</span>
+                    <strong class="cover-title">Menaklukkan Dinding, Menaklukkan Diri</strong>
+                    <span class="cover-snip">Terik matahari membakar arena lomba panjat tebing...</span>
+                </button>
+                <button type="button" class="story-cover" data-target="ohiu" style="--c1:#8cdcbe;--c2:#b197fc">
+                    <span class="cover-art"><b>O</b></span>
+                    <span class="cover-tag">Ohiu</span>
+                    <strong class="cover-title">Ramadhanku Pengharapanku</strong>
+                    <span class="cover-snip">Sebuah Perjalanan Instal Ulang Hati...</span>
+                </button>
+                <button type="button" class="story-cover" data-target="popo" style="--c1:#ff9fb0;--c2:#ffd166">
+                    <span class="cover-art"><b>P</b></span>
+                    <span class="cover-tag">Popo</span>
+                    <strong class="cover-title">First Time</strong>
+                    <span class="cover-snip">Aku tidak pernah benar-benar memilih hidupku sendiri...</span>
+                </button>
+            </div>
+            <div class="slider-ctrl">
+                <button type="button" class="icon-btn" id="sliderPrev" aria-label="Sebelumnya"><svg class="i"><use href="#i-back"/></svg></button>
+                <div class="slider-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+                <button type="button" class="icon-btn" id="sliderNext" aria-label="Berikutnya"><svg class="i"><use href="#i-arrow"/></svg></button>
+            </div>
+        </section>
+        <p class="reader-hint" id="readerHint">Geser ke samping, lalu ketuk salah satu untuk membaca</p>
+
+        <!-- ===== ISI: tulisan muncul sesuai pilihan ===== -->
+        <article class="story-card story-panel" id="panel-cerita" hidden>
 
             <!-- gambar (isi dengan <img> nanti) -->
             <div class="story-image">Gambar</div>
@@ -101,6 +131,53 @@
                 </div>
 
                 <button class="btn-pill is-solid" id="toggleBtn" type="button" onclick="toggleStory()" aria-expanded="false" aria-controls="restOfStory">
+                    <span>Baca Selengkapnya</span><svg class="i"><use href="#i-down"/></svg>
+                </button>
+            </div>
+        </article>
+
+        <!-- ===== OHIU: esai Ramadhan ===== -->
+        <article class="story-card story-panel" id="panel-ohiu" hidden>
+            <div class="story-body">
+                <h2>Ramadhanku Pengharapanku</h2>
+                <p class="story-sub"><em>Sebuah Perjalanan Instal Ulang Hati</em></p>
+            <p>Jujur saja, setiap kali hilal Ramadhan mulai terlihat, perasaan saya selalu campur aduk. Ada rasa senang karena akan bertemu koleksi takjil yang melimpah, tapi ada juga rasa deg-degan yang menghantui: “Kira-kira tahun ini saya bisa khatam Al-Qur’an atau cuma khatam daftar menu buka puasa di pasar kaget?” Namun, di balik urusan perut dan drama bangun sahur yang penuh perjuangan karena mata yang masih “lem” dengan bantal, Ramadhan sebenarnya adalah surat cinta dari Tuhan agar kita tidak melulu mengejar dunia yang tidak ada habisnya ini.</p>
+            <p>Tema “Ramadhanku Pengharapanku” bagi saya bukan sekadar judul keren untuk status media sosial atau caption Instagram. Ini adalah momen pembuktian diri. Harapan saya sederhana: ingin menjadi pribadi yang lebih “beres”. Saya berharap Ramadhan kali ini bisa menjadi ajang detoksifikasi hati dari racun-racun kehidupan, seperti hobi scrolling video tidak jelas sampai jam tiga pagi atau kebiasaan membandingkan hidup dengan orang lain yang terlihat lebih “wah” di layar ponsel. Saya ingin upgrade versi diri saya dari 1.0 ke versi yang lebih stabil dan minim error.</p>
+
+                <div id="restOfOhiu" class="story-more" aria-hidden="true">
+                    <div>
+                    <p>Pengharapan saya yang lain adalah soal kesabaran. Di bulan ini, tingkat kesabaran kita diuji ke level maksimal. Mulai dari menahan kantuk saat bekerja, sampai menghadapi cobaan terberat: melihat iklan sirup yang diguyur es batu di siang bolong saat cuaca sedang terik-teriknya. Kalau saya bisa sabar menghadapi godaan es kelapa muda, saya berharap bisa lebih sabar juga menghadapi ujian hidup yang lebih besar. Saya ingin Ramadhan ini mengubah saya dari pribadi yang “sumbu pendek” menjadi pribadi yang lebih adem, lebih santun, dan penuh empati kepada sesama.</p>
+                    <p>Tentu saja, pengharapan yang paling utama adalah “operasi pembersihan dosa”. Kita semua tahu bahwa kita ini manusia yang seringkali banyak gaya tapi sedikit ibadah. Ramadhan adalah kesempatan buy 1 get 1 versi spiritual; pahala dilipatgandakan dan pintu ampunan dibuka lebar-lebar. Saya berharap doa-doa yang saya selipkan di antara sujud terakhir shalat tarawih tidak hanya memantul di langit-langit masjid, tapi benar-benar sampai ke Arsy-Nya. Saya berharap bisa menemukan malam Lailatul Qadar, meskipun saya tahu itu butuh perjuangan ekstra melawan kantuk.</p>
+                    <p>Sebagai penutup, Ramadhan ini adalah kesempatan bagi saya untuk “instal ulang” sistem operasi dalam jiwa saya. Harapannya, setelah lebaran nanti, saya tidak cuma punya baju baru, tapi juga mentalitas baru yang lebih kuat, lebih jujur, dan lebih taat. Semoga saya tidak hanya jadi “Muslim musiman” yang rajin ke masjid hanya saat Ramadhan, tapi bisa terus membawa semangat ini di bulan-bulan lainnya. Bismillah, semoga Ramadhan kali ini benar-benar membawa perubahan nyata, bukan sekadar pindah jam makan dan jam tidur.</p>
+                    </div>
+                </div>
+
+                <button class="btn-pill is-solid" id="toggleOhiu" type="button" onclick="toggleStory('restOfOhiu','toggleOhiu','panel-ohiu')" aria-expanded="false" aria-controls="restOfOhiu">
+                    <span>Baca Selengkapnya</span><svg class="i"><use href="#i-down"/></svg>
+                </button>
+            </div>
+        </article>
+
+        <!-- ===== POPO: cerpen First Time ===== -->
+        <article class="story-card story-panel" id="panel-popo" hidden>
+            <div class="story-body">
+                <h2>First Time</h2>
+                <p class="story-sub"><em>Cinta pertama, salah waktu, dan pulang tanpa siapa-siapa</em></p>
+            <p>Aku tidak pernah benar-benar memilih hidupku sendiri. Sejak kecil, hidupku berjalan seperti kereta: lurus, keras, dan relnya sudah ditentukan. Aku lulus dari SMP 2 Pesanggaran tanpa perayaan, lalu masuk SMK Muhammadiyah 8 Siliragung bukan karena cita-cita, melainkan karena orang tuaku bilang, “Masuk sini aja. Lebih jelas masa depannya.” Jurusan RPL dipilihkan untukku, padahal aku ingin TAB. Ketika aku protes pelan-pelan, jawabannya hanya satu kata: “Biaya.” Hari itu aku belajar bahwa keinginan itu murah, tapi keputusan itu mahal.</p>
+            <p>Rumah pun tak banyak membantu. Ayah bekerja di Malaysia, ibu di Taiwan, dan saat mereka lengkap di rumah, yang lengkap justru pertengkarannya. Aku tumbuh dengan satu kebiasaan: memendam. Marah, sedih, bingung, semuanya kupendam sampai aku terlihat tenang padahal di dalam berisik. Karena itulah aku ikut banyak organisasi: HW, ORSPAL, jurnalistik, bahasa Inggris, bahasa Jepang, panahan, panjat tebing. Bukan karena ambisius. Aku hanya butuh alasan untuk jarang pulang.</p>
+
+                <div id="restOfPopo" class="story-more" aria-hidden="true">
+                    <div>
+                    <p>Hampir semuanya kutinggalkan, kecuali panahan. Mungkin karena panah itu jujur: kalau meleset, ya meleset, tak bisa pura-pura. Dan di lapangan itulah aku bertemu Ajeng. Ia pendiam, tapi senyum tipisnya membuat dunia terasa sedikit hangat. Kami berada di tiga organisasi yang sama, dan perlahan aku hafal hal-hal kecil tentangnya: caranya menahan napas sebelum melepas panah, caranya menepuk bahuku dan berkata, “Tenang, kamu bisa,” caranya menertawakanku tanpa membuatku merasa kecil.</p>
+                    <p>Suatu sore, saat matahari hampir tenggelam dan cahaya jingga jatuh di lapangan, Ajeng nyaris tersandung. Spontan kutahan tangannya. Hanya sedetik, tapi jantungku melompat dan dunia terasa diam. Sejak itu aku mulai menunggu: menunggu latihan, menunggu notifikasi darinya setelah akhirnya berani meminta IG-nya, menunggu alasan untuk berdiri di parkiran sekolah sampai ia datang dengan jaket abu-abu yang kebesaran. Hingga pada satu hari yang cerah aku memberanikan diri bertanya, “Mau pulang bareng nggak?” Ia mengangguk. “Cuma sampai perempatan ya.” Goncengan itu pendek, tapi efeknya panjang.</p>
+                    <p>Tak lama kemudian, Mas Rhifan, senior yang alim dan tegas, memanggilku selepas latihan. “Tiga organisasi ini punya aturan: sesama anggota dilarang pacaran atau terlalu dekat.” Aku tahu ia benar, jadi aku menjaga jarak, meski hatiku tetap berisik. Ajeng bingung, aku makin diam. Cemburu pun datang saat kulihat ia tertawa bersama Agit, dan salah paham kecil menumpuk satu demi satu sampai aku memilih menjauh dan membiarkan pesannya tak terbalas.</p>
+                    <p>Sampai suatu malam di lapangan panahan, di bawah lampu temaram, Ajeng menghampiriku. “Kenapa akhir-akhir ini kamu menjauh?” Aku akhirnya jujur: aku takut kehilangannya kalau terlalu dekat. “Kamu nggak akan kehilangan aku, Rahel,” katanya. “Tapi aku juga nggak mau kamu terus menahan diri.” Ia membimbing tanganku memegang busur, dan untuk pertama kalinya aku hampir berani mengatakan semuanya. Hampir. Sebab di pinggir lapangan, tatapan Mas Rhifan dan bisik-bisik teman masih mengintai.</p>
+                    <p>Beberapa hari kemudian langit mendung. Ajeng menungguku di lapangan panahan. “Rahel, kita perlu bicara.” Keluarganya harus pindah, jauh dari sini. “Aku harus pergi. Kita nggak bisa bersama sekarang.” Aku ingin memeluknya, ingin bilang bahwa aku mencintainya, tapi seperti biasa rasa takut menahan langkahku. “Semoga kamu bahagia di mana pun kamu berada,” kataku. Ia tersenyum dengan air mata menetes. “Kamu juga. Jaga diri ya.” Kami berpisah hanya dengan tatapan, tanpa pelukan.</p>
+                    <p>Aku pulang sendirian, dan hujan mulai turun pelan. Cinta pertamaku ternyata tidak berakhir dengan kata-kata besar, melainkan dengan kata-kata yang tak sempat kuucapkan. Aku tidak memilih sekolahku, tidak memilih rumahku, tapi Ajeng adalah satu-satunya hal yang kupilih sendiri, meski hanya sebentar. Dari sana aku belajar bahwa kadang hati harus patah dulu untuk tumbuh lebih kuat. Di lapangan panahan yang sunyi, tersisa senyum tipis, kenangan manis, dan rasa yang tak pernah benar-benar hilang.</p>
+                    </div>
+                </div>
+
+                <button class="btn-pill is-solid" id="togglePopo" type="button" onclick="toggleStory('restOfPopo','togglePopo','panel-popo')" aria-expanded="false" aria-controls="restOfPopo">
                     <span>Baca Selengkapnya</span><svg class="i"><use href="#i-down"/></svg>
                 </button>
             </div>
@@ -145,10 +222,55 @@
 
     <script src="../lou.js"></script>
     <script>
+        // Geser daftar tulisan & buka tulisan yang diketuk
+        (function () {
+            var track = document.getElementById("sliderTrack");
+            var covers = Array.prototype.slice.call(track.querySelectorAll(".story-cover"));
+            var dots = Array.prototype.slice.call(document.querySelectorAll(".slider-dots i"));
+            var hint = document.getElementById("readerHint");
+
+            function step() {
+                var gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+                return covers[0].offsetWidth + gap;
+            }
+            function current() { return Math.max(0, Math.min(covers.length - 1, Math.round(track.scrollLeft / step()))); }
+            function updateDots() { var n = current(); dots.forEach(function (d, k) { d.classList.toggle("on", k === n); }); }
+            function go(n) { n = Math.max(0, Math.min(covers.length - 1, n)); track.scrollTo({ left: n * step(), behavior: "smooth" }); }
+
+            var raf;
+            track.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateDots); }, { passive: true });
+            document.getElementById("sliderPrev").addEventListener("click", function () { go(current() - 1); });
+            document.getElementById("sliderNext").addEventListener("click", function () { go(current() + 1); });
+            dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+
+            // Ketuk salah satu: tulisannya muncul, yang lain disembunyikan
+            function open(name, scroll) {
+                covers.forEach(function (c) { c.classList.toggle("is-selected", c.dataset.target === name); });
+                document.querySelectorAll(".story-panel").forEach(function (p) {
+                    var on = p.id === "panel-" + name;
+                    p.hidden = !on;
+                    p.classList.toggle("is-active", on);
+                });
+                if (hint) hint.hidden = true;
+                if (history.replaceState) history.replaceState(null, "", "#" + name);
+                var panel = document.getElementById("panel-" + name);
+                if (panel && scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            covers.forEach(function (c) { c.addEventListener("click", function () { open(c.dataset.target, true); }); });
+
+            // buka langsung lewat alamat, mis. cerita.html#ohiu
+            var start = (location.hash || "").replace("#", "");
+            if (document.getElementById("panel-" + start)) {
+                open(start, false);
+                var idx = covers.findIndex(function (c) { return c.dataset.target === start; });
+                if (idx > 0) setTimeout(function () { go(idx); }, 50);
+            }
+        })();
+
         // Tampilkan / sembunyikan sisa cerita dengan animasi halus
-        function toggleStory() {
-            var rest = document.getElementById("restOfStory");
-            var btn = document.getElementById("toggleBtn");
+        function toggleStory(restId, btnId, panelId) {
+            var rest = document.getElementById(restId || "restOfStory");
+            var btn = document.getElementById(btnId || "toggleBtn");
             var open = !rest.classList.contains("is-open");
 
             rest.classList.toggle("is-open", open);
@@ -157,7 +279,7 @@
             btn.querySelector("span").textContent = open ? "Sembunyikan" : "Baca Selengkapnya";
 
             if (!open) {
-                var card = document.querySelector(".story-card");
+                var card = document.getElementById(panelId || "panel-cerita");
                 var r = card.getBoundingClientRect();
                 if (r.top < 80) card.scrollIntoView({ behavior: "smooth", block: "start" });
             }

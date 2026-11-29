@@ -1,7 +1,4 @@
-// =====================================================================
-// lou.js — logika bersama untuk hio.html, index.html, cerita/cerita.html
-// Semua fitur lama tetap ada; fungsi yang dipanggil dari onclick tetap global.
-// =====================================================================
+
 (function () { document.documentElement.classList.add('js'); })();
 
 const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
